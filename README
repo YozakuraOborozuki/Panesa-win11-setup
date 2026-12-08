@@ -1,0 +1,101 @@
+# Panesa
+
+Panesa 是一个 Windows 11 系统界面个性化工具。
+安装包内已包含自写的兼容层和 styler 模组。
+
+## 功能
+
+- **开始菜单**：模糊 / 亚克力 / 透明 / 不透明，独立颜色、不透明度、边框。
+- **快速设置**：独立调节，不影响开始菜单。
+- **日历 / 通知**：独立颜色与材质。
+- **应用托盘弹窗**：点击任务栏 `^` 出来的图标面板，独立调色；任务栏本身保持系统默认。
+- **输入法切换**：系统 accent 亚克力。
+
+## 系统要求
+
+- Windows 11（在 26H1 build 28020 上实测）。
+- 安装时需要管理员权限（写入 `C:\Program Files`、配置 ACL、替换已加载的 Shell DLL）。
+- 安装完成后以普通用户运行，不需要再次提权。
+
+## 安装
+
+点击 `Panesa-Setup-0.1.0.exe`并以管理员身份运行。
+
+安装过程会结束并重启 explorer / Shell 宿主以替换 DLL，屏幕会闪一下，属预期。
+
+## 使用
+
+单击任务栏托盘中 Panesa 图标（左键或右键）打开菜单：
+
+```
+开始菜单
+快速设置
+日历/通知
+应用托盘
+输入法切换
+高级
+重新应用
+开机启动
+退出
+```
+
+每个组件子菜单单独调整外观。
+
+「高级」菜单：日志、日志详细级别、转储当前状态、恢复默认设置、保存设置、禁用保存设置、加载设置、关于。
+
+## 数据与隐私
+
+- `Panesa.exe`
+- 编译 `windhawk.dll` 兼容层
+- `libc++.whl` / `libunwind.whl`
+- styler 模组 DLL
+
+运行后数据只存在于本地：
+
+| 内容 | 位置 |
+|---|---|
+| 托盘配置（组件颜色、透明度等） | `%LOCALAPPDATA%\GlassShell\config.ini` |
+| styler 设置 | `C:\ProgramData\GlassShell\settings.ini` |
+| 日志 | `C:\ProgramData\GlassShell\glassshell.log` |
+
+Panesa 不联网上传任何内容。
+
+## 卸载
+
+- 设置 → 应用 → 已安装的应用 → Panesa → 卸载；或
+- 运行 `C:\Program Files\Panesa\unins000.exe`。
+
+卸载程序会结束 Panesa 并删除程序文件、快捷方式；`%LOCALAPPDATA%\GlassShell` 和 `C:\ProgramData\GlassShell` 中的设置、日志、配置将会删除。
+
+## 从源码构建
+
+- 应用：`GlassShell2.cs`（C# / WinForms，.NET Framework 4.x）。
+- 载荷：`app\`（Panesa.exe、windhawk.dll、mods、libc++/libunwind、图标）。
+- 安装包：`panesa.iss`，用 Inno Setup 7 编译：
+
+```powershell
+& "C:\Program Files\Inno Setup 7\ISCC.exe" "panesa.iss"
+```
+
+输出在 `dist\Panesa-Setup-0.1.0.exe`。
+
+## 第三方与许可
+
+Panesa 的部分功能基于以下 Windhawk 模组（GPLv3）构建。安装包内是官方发布的预编译 DLL，对应源码如下：
+
+| 模组 | 版本 | 源码 |
+|---|---|---|
+| Windows 11 Start Menu Styler | 1.8 | https://github.com/ramensoftware/windhawk-mods/blob/main/mods/windows-11-start-menu-styler.wh.cpp |
+| Windows 11 Notification Center Styler | 1.8 | https://github.com/ramensoftware/windhawk-mods/blob/main/mods/windows-11-notification-center-styler.wh.cpp |
+| Windows 11 Taskbar Styler | 1.11.2 | https://github.com/ramensoftware/windhawk-mods/blob/main/mods/windows-11-taskbar-styler.wh.cpp |
+
+- 上述模组由 m417z / ramensoftware 开发，采用 **GNU General Public License v3.0**。
+- 如果你分发本安装包，请同时提供对应源码（或上述可访问的源码链接），并保留 GPLv3 许可证与原作者版权声明。
+- 安装程序使用 Inno Setup 7（其自身许可见 Inno Setup 安装目录）。
+- shim 使用的 MinHook 为 BSD 2-Clause。
+- Panesa 自身的托盘程序、shim、图标和界面为项目代码。
+
+## 反馈
+
+- Bilibili：https://space.bilibili.com/2057261957
+- GitHub：https://github.com/YozakuraOborozuki
